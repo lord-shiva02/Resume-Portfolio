@@ -1,0 +1,320 @@
+@font-face {
+  font-family: Roobert;
+  src: url('https://assets.21st.dev/42nd/studio/769c14a018b4eda2972c4c6dd5b5107cce21abdf38a0979df59d688734527da9/assets/roobert.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('https://assets.21st.dev/42nd/studio/769c14a018b4eda2972c4c6dd5b5107cce21abdf38a0979df59d688734527da9/assets/jetbrains.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Family;
+  src: url('https://assets.21st.dev/42nd/studio/769c14a018b4eda2972c4c6dd5b5107cce21abdf38a0979df59d688734527da9/assets/family.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@keyframes skills-dash-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: var(--dash-array-total, 9);
+  }
+}
+
+@keyframes skills-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(var(--pulse-factor, 1.2));
+  }
+}
+
+.skills-ngrok-root {
+  isolation: isolate;
+}
+
+@scope (.skills-ngrok-root) {
+  :scope {
+    position: relative;
+    background: #0b0b0d;
+    color: #fff;
+    font-family: Roobert, 'Plus Jakarta Sans', system-ui, sans-serif;
+    padding: 96px 16px;
+    overflow: hidden;
+  }
+
+  .ngrok-skills-inner {
+    width: 100%;
+    max-width: 1068px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .ngrok-skills-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    text-align: center;
+  }
+
+  .ngrok-eyebrow {
+    font: 500 12px/18px 'JetBrains Mono', monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff80;
+  }
+
+  .ngrok-title {
+    font: 400 48px/1.05 Family, Georgia, serif;
+    text-align: center;
+    text-wrap: balance;
+    color: #fff;
+    margin: 0;
+  }
+
+  .ngrok-subtitle {
+    font-size: 15px;
+    line-height: 22px;
+    color: #ffffffb3;
+    max-width: 580px;
+    margin: 4px auto 0;
+  }
+
+  .ngrok-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .ngrok-filter-btn {
+    height: 34px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font: 500 12px/18px 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 1px solid oklch(0.371 0 0);
+    background: oklch(0.205 0 0);
+    color: #ffffffb3;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ngrok-filter-btn:hover {
+    border-color: rgba(251, 191, 36, 0.5);
+    color: #fff;
+  }
+
+  .ngrok-filter-btn.is-active {
+    background: #fbbf24;
+    border-color: #fbbf24;
+    color: #111;
+    font-weight: 600;
+  }
+
+  .ngrok-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .ngrok-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    overflow: hidden;
+    padding: 28px;
+    border: 1px solid oklch(0.371 0 0);
+    border-radius: 12px;
+    background: oklch(0.205 0 0);
+    text-align: center;
+    color: #fff;
+    transition: border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ngrok-card.amber {
+    --accent: oklch(0.828 0.189 84.429);
+    --icon-bg: oklab(0.769 0.0640531 0.176752 / 0.2);
+    --glow: rgba(245, 158, 11, 0.22);
+  }
+
+  .ngrok-card.emerald {
+    --accent: oklch(0.765 0.177 163.223);
+    --icon-bg: oklab(0.696 -0.162114 0.0511766 / 0.2);
+    --glow: rgba(16, 185, 129, 0.22);
+  }
+
+  .ngrok-glow {
+    position: absolute;
+    inset: -1px;
+    z-index: 1;
+    border-radius: 12px;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at 50% 100%, var(--glow), transparent 80%);
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ngrok-card:hover {
+    border-color: color-mix(in oklab, var(--accent) 45%, transparent);
+  }
+
+  .ngrok-card:hover .ngrok-glow {
+    opacity: 1;
+  }
+
+  .ngrok-card-intro {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ngrok-icon-box {
+    padding: 8px;
+    border-radius: 6px;
+    background: var(--icon-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+  }
+
+  .ngrok-cat-label {
+    font: 500 13px/19.5px 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .ngrok-card-heading {
+    font: 600 26px/32px Roobert, system-ui, sans-serif;
+    margin: 0;
+    color: #fff;
+  }
+
+  .ngrok-diagram {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    pointer-events: none;
+  }
+
+  .ngrok-skill-list {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ngrok-skill-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(15, 15, 18, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: left;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .ngrok-card:hover .ngrok-skill-row {
+    border-color: color-mix(in oklab, var(--accent) 28%, transparent);
+  }
+
+  .ngrok-skill-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .ngrok-skill-level {
+    font: 500 11px/16px 'JetBrains Mono', monospace;
+    color: #ffffffa6;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    white-space: nowrap;
+  }
+
+  .ngrok-count-pill {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font: 500 12px/18px 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: oklab(0.556 0 0 / 0.2);
+    color: #ffffffcc;
+    transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ngrok-card:hover .ngrok-count-pill {
+    color: oklch(0.182 0 0);
+    background: oklch(0.985 0 0);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ngrok-dash-flow {
+      animation: skills-dash-flow 1s linear infinite;
+    }
+    .ngrok-breathe {
+      animation: skills-breathe 2s ease-in-out infinite;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .ngrok-skills-inner {
+      max-width: 560px;
+    }
+    .ngrok-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .ngrok-title {
+      font-size: 36px;
+    }
+    .ngrok-skill-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+  }
+}
